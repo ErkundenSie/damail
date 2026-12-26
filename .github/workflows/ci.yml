@@ -3,8 +3,12 @@ name: CI
 
 on:
   pull_request:
+    paths-ignore:
+      - '**.md'
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
 
 # 同一个 PR / 分支有新提交时取消还在跑的旧任务
 concurrency:
@@ -26,7 +30,7 @@ jobs:
           POSTGRES_PASSWORD: damail
           POSTGRES_DB: damail
         ports:
-          - 55434:5432
+          - 5432
         options: >-
           --health-cmd "pg_isready -U damail"
           --health-interval 5s
@@ -44,3 +48,5 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
+        env:
+          TEST_DATABASE_URL: postgres://damail:damail@127.0.0.1:${{ job.services.postgres.ports[5432] }}/damail_test
