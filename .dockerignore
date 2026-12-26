@@ -1,13 +1,75 @@
+# Dependencies, caches & build outputs
 **/node_modules
 **/dist
-**/data
-**/.env*
-deploy
-.claude
-*.log
-website
+**/build
+**/.pnpm-store
+**/.npm
+**/.cache
+**/.vite
+**/.turbo
+**/coverage
+**/.nyc_output
+**/.astro
+**/*.tsbuildinfo
 
-# 只给版本脚本提供读取标签和提交所需的 Git 数据，排除本地配置、日志和钩子
+# Runtime data, databases & backups
+**/data
+**/pgdata
+**/postgres-data
+**/db-data
+**/backups
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite3
+**/*.sqlite-*
+**/*.dump
+
+# Environment & secrets
+**/.env*
+**/.envrc*
+**/.direnv
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+**/*.jks
+**/*.keystore
+**/id_rsa
+**/id_ed25519
+**/secrets
+**/.ssh
+**/.aws
+**/.kube
+**/.git-credentials
+**/.npmrc
+
+# Logs, captures, patches & temporary files
+**/*.log
+**/tmp
+**/temp
+**/*.tmp
+**/*.bak
+**/*.swp
+**/*~
+**/*.har
+**/*.pcap
+**/*.pcapng
+**/*.patch
+**/*.diff
+
+# Local tools, deployment scripts & docs site
+deploy
+website
+.claude
+.cloudflare
+**/.idea
+**/.vscode
+**/.DS_Store
+**/Thumbs.db
+
+# 只给构建阶段的只读挂载（--mount=type=bind,target=/repo）提供读取标签和提交所需的 Git 数据，
+# 不会写进最终运行镜像层；排除本地配置、日志和钩子
 .git/*
 !.git/HEAD
 !.git/packed-refs
